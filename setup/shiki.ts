@@ -7,8 +7,8 @@ import { defineShikiSetup } from "@slidev/types";
 export default defineShikiSetup((): ShikiSetupReturn => {
     return {
         themes: {
-            dark: "vitesse-dark",
-            light: "vitesse-light",
-        },
+            light: "one-light",
+            dark: "one-dark-pro"
+        }
     }
 })
