@@ -45,7 +45,7 @@ To get started with the example below, place your institution's logo in
 
 ````md
 ---
-theme: slidev-theme-paperer
+theme: paperer
 comark: true
 title: Meet paperer
 layout: base
