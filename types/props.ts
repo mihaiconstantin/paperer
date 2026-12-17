@@ -45,4 +45,13 @@ export interface RevealProps {
 // Define the props for `SlideMain` component.
 export interface SlideMainProps extends GridProps, RevealProps, AppearanceProps {}
 
+
+// Define the props for the `SlideGridPopover` component.
+export interface SlideGridPopoverProps extends SlideMainProps {
+    // Popover appearance and geometry.
+    effect?: string;
+    width?: string;
+    height?: string;
+}
+
 // #endregion
