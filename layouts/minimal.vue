@@ -1,31 +1,20 @@
 <script setup lang="ts">
     // Imports.
-    import { computed, useSlots, type PropType } from "vue";
     import SlideMain from "../components/SlideMain.vue";
-    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout";
+
+    // Import `paperer` composables.
+    import { useForwardedSlots } from "../composables/useForwardedSlots";
+
+    // Import `paperer` types.
+    import type { SlideMainProps } from "../types/props";
 
     // Define props forwarded to `SlideMain`.
-    const props = defineProps({
-        areas: { type: Array as PropType<string[]> },
-        reveal: { type: [Array, Object] as PropType<RevealInput> },
-        columns: { type: [String, Array] as PropType<string | (number | string)[]> },
-        cardWidth: { type: String },
-        cardAlign: { type: String as PropType<"left" | "center" | "right"> },
-        headingClass: { type: [String, Array, Object] as PropType<ClassValue> },
-        cardClass: { type: [String, Array, Object] as PropType<ClassValue> },
-        areaClasses: { type: Object as PropType<AreaClasses> }
-    });
-
-    // Get active slots.
-    const slots = useSlots();
+    const props = defineProps<SlideMainProps>();
 
     // Filter slots forwarded to `SlideMain`.
-    const mainSlots = computed(() =>
-        Object.keys(slots).filter(
-            // Exclude the `background`, `overlay`, and `default` slots.
-            (name) => !["background", "overlay", "default"].includes(name)
-        )
-    );
+    const mainSlots = useForwardedSlots([
+        "background", "overlay", "default"
+    ]);
 </script>
 
 
@@ -37,16 +26,7 @@
         </div>
 
         <!-- Main content. -->
-        <SlideMain
-            :areas="props.areas"
-            :reveal="props.reveal"
-            :columns="props.columns"
-            :card-width="props.cardWidth"
-            :card-align="props.cardAlign"
-            :heading-class="props.headingClass"
-            :card-class="props.cardClass"
-            :area-classes="props.areaClasses"
-        >
+        <SlideMain v-bind="props">
             <template v-for="name in mainSlots" #[name]>
                 <slot :name="name" />
             </template>
