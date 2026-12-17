@@ -1,46 +1,14 @@
 <script setup lang="ts">
     // Imports.
-    import { computed, type CSSProperties, type PropType } from "vue";
-    import { type SlideSourceCorner } from "../types/layout";
-    import { normalizeOffset } from "../utils/helpers";
+    import { computed, type CSSProperties } from "vue";
+    import { normalizeOffset } from "../utils/css";
+
+    // Import `paperer` types.
+    import type { SlideSourceProps } from "../types/props";
 
     // Define props.
-    const props = defineProps({
-        // Target corner of the containing area.
-        corner: {
-            type: String as PropType<SlideSourceCorner>,
-            default: "bottom-right"
-        },
-
-        // Optional edge offsets (i.e., numbers in `px` or CSS length strings).
-        top: {
-            type: [String, Number],
-            default: undefined
-        },
-        bottom: {
-            type: [String, Number],
-            default: undefined
-        },
-        right: {
-            type: [String, Number],
-            default: undefined
-        },
-        left: {
-            type: [String, Number],
-            default: undefined
-        },
-
-        // Optional hyperlink URL.
-        url: {
-            type: String,
-            default: undefined
-        },
-
-        // Optional plain-text fallback for the default slot.
-        text: {
-            type: String,
-            default: undefined
-        }
+    const props = withDefaults(defineProps<SlideSourceProps>(), {
+        corner: "bottom-right"
     });
 
     // Resolve the edge offsets using the selected corner as the default.
@@ -68,7 +36,7 @@
         };
     });
 
-    // Normalize the optional hyperlink URL.
+    // Normalize the optional hyperlink `URL`.
     const resolvedUrl = computed(() => {
         return props.url?.trim() || undefined;
     });
