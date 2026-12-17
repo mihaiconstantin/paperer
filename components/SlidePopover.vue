@@ -1,31 +1,12 @@
 <script setup lang="ts">
-    // Imports.
-    import { computed, type PropType } from "vue";
-    import { type ClassValue } from "../types/layout";
+    // Import `paperer` types.
+    import type { SlidePopoverProps } from "../types/props";
 
     // Define props.
-    const props = defineProps({
-        // Backdrop effect applied to underlying slide content.
-        effect: {
-            type: String,
-            default: "blur-darken"
-        },
-
-        // Optional explicit popover width (e.g., "60%", "36rem").
-        width: {
-            type: String,
-            default: undefined
-        },
-
-        // Optional classes applied to `.popover-card` for clean overrides.
-        cardClass: {
-            type: [String, Array, Object] as PropType<ClassValue>,
-            default: undefined
-        }
+    const props = withDefaults(defineProps<SlidePopoverProps>(), {
+        effect: "blur-darken",
+        width: "auto"
     });
-
-    // Resolve popover card width.
-    const popoverWidth = computed(() => props.width || "auto");
 </script>
 
 
@@ -45,7 +26,7 @@
         .popover-card {
             @apply shadow-4 bg-canvas dark:bg-surface;
 
-            width: v-bind(popoverWidth);
+            width: v-bind("props.width");
             max-width: 100%;
 
             padding: var(--paperer-popover-padding);
