@@ -129,4 +129,17 @@ export interface SlideCanvasProps {
     maxScale?: number;
 }
 
+
+// Define the props for the `Pulse` component.
+export interface PulseProps {
+    // Pulse animation duration in seconds.
+    duration?: number;
+
+    // Maximum scale factor during the pulse animation.
+    scale?: number;
+
+    // CSS animation timing function.
+    easing?: string;
+}
+
 // #endregion
