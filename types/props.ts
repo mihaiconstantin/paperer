@@ -38,3 +38,11 @@ export interface RevealProps {
     // Progressive area visibility (e.g., { c1: [[1, 12], 20], h2: 12 }).
     reveal?: Partial<Record<GridArea, RevealConfig>>;
 }
+
+
+// #region Component Properties.
+
+// Define the props for `SlideMain` component.
+export interface SlideMainProps extends GridProps, RevealProps, AppearanceProps {}
+
+// #endregion
