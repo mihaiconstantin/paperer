@@ -143,3 +143,20 @@ export interface PulseProps {
 }
 
 // #endregion
+
+
+// #region Layout Properties.
+
+// Define the props for the `base` layout.
+export interface BaseLayoutProps extends SlideMainProps {
+    // Header title.
+    slideTitle?: string;
+
+    // Header subtitle.
+    slideSubtitle?: string | null;
+
+    // Footer email.
+    email?: string;
+}
+
+// #endregion
