@@ -2,6 +2,7 @@
 import type { AreaClasses, ClassValue } from "./appearance";
 import type { GridAreaRow, ColumnsInput, CardAlign, GridArea } from "./grid";
 import type { RevealConfig } from "./reveal";
+import type { Corner } from "./position";
 
 
 // The props for customizing area appearance.
@@ -65,6 +66,25 @@ export interface SlidePopoverProps {
 
     // Optional classes applied to `.popover-card` for clean overrides.
     cardClass?: ClassValue;
+}
+
+
+// Define the props for the `SlideSource` component.
+export interface SlideSourceProps {
+    // Target corner of the containing area.
+    corner?: Corner;
+
+    // Optional edge offsets (i.e., numbers in `px` or `CSS` length strings).
+    top?: string | number;
+    bottom?: string | number;
+    right?: string | number;
+    left?: string | number;
+
+    // Optional hyperlink `URL`.
+    url?: string;
+
+    // Optional plain-text fallback for the default slot.
+    text?: string;
 }
 
 // #endregion
