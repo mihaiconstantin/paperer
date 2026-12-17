@@ -1,13 +1,12 @@
 <script setup lang="ts">
+    // Import `paperer` types.
+    import type { PulseProps } from "../../types/props";
+
     // Define props.
-    const props = defineProps({
-        // Pulse animation props.
-        duration: { type: Number, default: 5 },
-        scale: { type: Number, default: 1.05 },
-        easing: {
-            type: String,
-            default: "cubic-bezier(0.45, 0.05, 0.55, 0.95)"
-        }
+    const props = withDefaults(defineProps<PulseProps>(), {
+        duration: 5,
+        scale: 1.05,
+        easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)"
     });
 </script>
 
