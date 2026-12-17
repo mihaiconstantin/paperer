@@ -179,4 +179,23 @@ export interface CoverLayoutProps {
     background?: string;
 }
 
+
+// Define the props for the `iframe` layout.
+export interface IframeLayoutProps {
+    // `URL` to embed in the iframe.
+    iframeUrl: string;
+
+    // Iframe zoom factor.
+    iframeScale?: number | string;
+
+    // Target card area for the iframe (i.e., `"c1"` or `"c2"`).
+    iframeCard?: "c1" | "c2";
+
+    // Accessible title attribute for the `<iframe>` element.
+    iframeTitle?: string;
+
+    // Intercepted from `base.vue` to prepend `card-flush` on the iframe card.
+    areaClasses?: AreaClasses;
+}
+
 // #endregion
