@@ -100,4 +100,14 @@ export interface SlideFooterProps {
     logoAlt?: string;
 }
 
+
+// Define the props for the `SlideHeader` component.
+export interface SlideHeaderProps {
+    // Slide title.
+    slideTitle?: string;
+
+    // Slide subtitle.
+    slideSubtitle?: string | null;
+}
+
 // #endregion
