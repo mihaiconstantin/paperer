@@ -1,34 +1,22 @@
 <script setup lang="ts">
     // Imports.
-    import { computed, useSlots, type PropType } from "vue";
     import SlideMain from "./SlideMain.vue";
-    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout.js";
+
+    // Import `paperer` composables.
+    import { useForwardedSlots } from "../composables/useForwardedSlots";
+
+    // Import `paperer` types.
+    import type { SlideGridPopoverProps } from "../types/props";
 
     // Define props.
-    const props = defineProps({
-        // Popover appearance and geometry.
-        effect: { type: String, default: "blur-darken" },
-        width: { type: String, default: "100%" },
-        height: { type: String, default: "85%" },
-
-        // Main layout props.
-        areas: { type: Array as PropType<string[]> },
-        columns: { type: [String, Array] as PropType<string | (number | string)[]> },
-        reveal: { type: [Array, Object] as PropType<RevealInput> },
-        headingClass: { type: [String, Array, Object] as PropType<ClassValue> },
-        cardClass: { type: [String, Array, Object] as PropType<ClassValue> },
-        areaClasses: { type: Object as PropType<AreaClasses> }
+    const props = withDefaults(defineProps<SlideGridPopoverProps>(), {
+        effect: "blur-darken",
+        width: "100%",
+        height: "85%"
     });
 
-    // Get the active slots.
-    const slots = useSlots();
-
     // Filter slots forwarded to `SlideMain`.
-    const mainSlots = computed(() =>
-        ["heading-1", "heading-2", "card-1", "card-2"].filter(
-            (name) => Boolean(slots[name])
-        )
-    );
+    const mainSlots = useForwardedSlots(["default"]);
 </script>
 
 
@@ -39,6 +27,8 @@
             :areas="props.areas"
             :columns="props.columns"
             :reveal="props.reveal"
+            :card-width="props.cardWidth"
+            :card-align="props.cardAlign"
             :heading-class="props.headingClass"
             :card-class="props.cardClass"
             :area-classes="props.areaClasses"
