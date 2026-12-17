@@ -172,4 +172,11 @@ export interface IntroLayoutProps {
     logoAlt?: string;
 }
 
+
+// Define the props for the `cover` layout.
+export interface CoverLayoutProps {
+    // Background image prop.
+    background?: string;
+}
+
 // #endregion
