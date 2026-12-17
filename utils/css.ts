@@ -1,5 +1,5 @@
 // Split a `CSS` track list on whitespace outside of parentheses.
-export const splitTracks = (input: string): string[] => {
+export const splitTrackList = (input: string): string[] => {
     // Initialize the parsed tracks.
     const result: string[] = [];
 
@@ -21,17 +21,19 @@ export const splitTracks = (input: string): string[] => {
 
             // Preserve the opening parenthesis in the current track.
             current += ch;
+        }
 
         // Otherwise, if the character is a closing parenthesis.
-        } else if (ch === ")") {
+        else if (ch === ")") {
             // Decrease the depth without allowing negative values.
             depth = Math.max(0, depth - 1);
 
             // Preserve the closing parenthesis in the current track.
             current += ch;
+        }
 
         // Otherwise, if the character is whitespace and the depth is zero.
-        } else if (/\s/.test(ch) && depth === 0) {
+        else if (/\s/.test(ch) && depth === 0) {
             // If the current track is not empty.
             if (current) {
                 // Add the current track.
@@ -40,17 +42,18 @@ export const splitTracks = (input: string): string[] => {
                 // Reset the current track.
                 current = "";
             }
+        }
 
         // Otherwise.
-        } else {
+        else {
             // Preserve all other characters in the current track.
             current += ch;
         }
     }
 
-    // Include the final track if it is not empty.
+    // If the current track is not empty.
     if (current) {
-        //
+        // Add it.
         result.push(current);
     }
 
