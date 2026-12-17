@@ -87,4 +87,17 @@ export interface SlideSourceProps {
     text?: string;
 }
 
+
+// Define the props for the `SlideFooter` component.
+export interface SlideFooterProps {
+    // Email.
+    email?: string;
+
+    // Logo.
+    logo?: string;
+
+    // Logo alt text.
+    logoAlt?: string;
+}
+
 // #endregion
