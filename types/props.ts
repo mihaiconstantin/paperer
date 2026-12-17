@@ -159,4 +159,17 @@ export interface BaseLayoutProps extends SlideMainProps {
     email?: string;
 }
 
+
+// Define the props for the `intro` layout.
+export interface IntroLayoutProps {
+    // Background image prop.
+    background?: string;
+
+    // Logo image prop.
+    logo?: string;
+
+    // Logo alt text prop.
+    logoAlt?: string;
+}
+
 // #endregion
