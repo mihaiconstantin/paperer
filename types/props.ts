@@ -54,4 +54,17 @@ export interface SlideGridPopoverProps extends SlideMainProps {
     height?: string;
 }
 
+
+// Define the props for the `SlidePopover` component.
+export interface SlidePopoverProps {
+    // Backdrop effect applied to underlying slide content.
+    effect?: string;
+
+    // Optional explicit popover width (e.g., "60%", "36rem").
+    width?: string;
+
+    // Optional classes applied to `.popover-card` for clean overrides.
+    cardClass?: ClassValue;
+}
+
 // #endregion
