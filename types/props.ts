@@ -110,4 +110,23 @@ export interface SlideHeaderProps {
     slideSubtitle?: string | null;
 }
 
+
+// Define the props for the `SlideCanvas` component.
+export interface SlideCanvasProps {
+    // Initial zoom factor.
+    initialScale?: number;
+
+    // Initial horizontal offset in unscaled slide pixels.
+    initialX?: number;
+
+    // Initial vertical offset in unscaled slide pixels.
+    initialY?: number;
+
+    // Minimum allowed zoom factor.
+    minScale?: number;
+
+    // Maximum allowed zoom factor.
+    maxScale?: number;
+}
+
 // #endregion
