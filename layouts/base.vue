@@ -58,7 +58,7 @@
         </SlideMain>
 
         <!-- Footer. -->
-        <SlideFooter :email="email" />
+        <SlideFooter :email="props.email" />
 
         <!-- Optional out-of-flow overlay. -->
         <div v-if="$slots.overlay" class="slide-overlay">
