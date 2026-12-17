@@ -1,6 +1,7 @@
 // Import `paperer` types.
 import type { AreaClasses, ClassValue } from "./appearance";
-import type { GridAreaRow, ColumnsInput, CardAlign } from "./grid";
+import type { GridAreaRow, ColumnsInput, CardAlign, GridArea } from "./grid";
+import type { RevealConfig } from "./reveal";
 
 
 // The props for customizing area appearance.
@@ -29,4 +30,11 @@ export interface GridProps {
 
     // Card horizontal alignment when `cardWidth` is set ("left", "center", or "right").
     cardAlign?: CardAlign;
+}
+
+
+// The props for progressive area visibility.
+export interface RevealProps {
+    // Progressive area visibility (e.g., { c1: [[1, 12], 20], h2: 12 }).
+    reveal?: Partial<Record<GridArea, RevealConfig>>;
 }
