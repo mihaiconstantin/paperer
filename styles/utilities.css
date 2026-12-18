@@ -131,6 +131,13 @@
         /* opacity: 1; */
     /* } */
 
+    /* Restore item opacity once all clicks in the card have passed. */
+    .card-list-mute-prior.card-list-unmute-after:not(.slidev-vclick-hidden, :has(.slidev-vclick-current, .slidev-vclick-hidden)) {
+        li.slidev-vclick-prior:not(.slidev-vclick-hidden) {
+            opacity: 1;
+        }
+    }
+
     /* Collapse nested sub-lists once moved past the parent list item. */
     .card-list-collapse-prior :is(li.slidev-vclick-hidden, li.slidev-vclick-prior:not(:has(.slidev-vclick-current))) > :is(ul, ol) {
         display: none;
