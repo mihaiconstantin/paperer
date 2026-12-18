@@ -13,7 +13,11 @@
     "type": "module",
     "keywords": [
         "slidev-theme",
-        "paperer"
+        "paperer",
+        "template",
+        "academic",
+        "presentation",
+        "slides"
     ],
     "engines": {
         "node": ">=22.12.0"
