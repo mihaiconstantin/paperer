@@ -9,6 +9,9 @@ export default defineShikiSetup((): ShikiSetupReturn => {
         themes: {
             light: "one-light",
             dark: "one-dark-pro"
-        }
+        },
+        langs: [
+            "r"
+        ]
     }
 })
