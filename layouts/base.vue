@@ -1,45 +1,22 @@
 <script setup lang="ts">
     // Imports.
-    import { useSlots, computed, type PropType } from "vue";
     import SlideHeader from "../components/SlideHeader.vue";
     import SlideMain from "../components/SlideMain.vue";
     import SlideFooter from "../components/SlideFooter.vue";
-    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout.js";
+
+    // Import `paperer` composables.
+    import { useForwardedSlots } from "../composables/useForwardedSlots";
+
+    // Import `paperer` types.
+    import type { BaseLayoutProps } from "../types/props";
 
     // Define props.
-    const props = defineProps({
-        // Header title.
-        slideTitle: { type: String },
-
-        // Header subtitle.
-        slideSubtitle: {
-            type: [String, null] as unknown as PropType<string | null>
-        },
-
-        // Footer email.
-        email: { type: String },
-
-        // Main layout props.
-        areas: { type: Array as PropType<string[]> },
-        reveal: { type: [Array, Object] as PropType<RevealInput> },
-        columns: { type: [String, Array] as PropType<string | (number | string)[]> },
-        cardWidth: { type: String },
-        cardAlign: { type: String as PropType<"left" | "center" | "right"> },
-        headingClass: { type: [String, Array, Object] as PropType<ClassValue> },
-        cardClass: { type: [String, Array, Object] as PropType<ClassValue> },
-        areaClasses: { type: Object as PropType<AreaClasses> }
-    });
-
-    // Get the active slots.
-    const slots = useSlots();
+    const props = defineProps<BaseLayoutProps>();
 
     // Filter slots forwarded to `SlideMain`.
-    const mainSlots = computed(() =>
-        Object.keys(slots).filter(
-            // Exclude the header, `background`, `overlay`, and `default` slots.
-            (name) => !["title", "subtitle", "background", "overlay", "default"].includes(name)
-        )
-    );
+    const mainSlots = useForwardedSlots([
+        "title", "subtitle", "background", "overlay", "default"
+    ]);
 </script>
 
 
@@ -81,7 +58,7 @@
         </SlideMain>
 
         <!-- Footer. -->
-        <SlideFooter :email="email" />
+        <SlideFooter :email="props.email" />
 
         <!-- Optional out-of-flow overlay. -->
         <div v-if="$slots.overlay" class="slide-overlay">

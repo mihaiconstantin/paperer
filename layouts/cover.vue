@@ -3,14 +3,11 @@
     import { handleBackground } from "@slidev/client";
     import { computed } from "vue";
 
-    // Props.
-    const props = defineProps({
-        // Background image prop.
-        background: {
-            type: String,
-            default: undefined
-        }
-    });
+    // Import `paperer` types.
+    import type { CoverLayoutProps } from "../types/props";
+
+    // Define props.
+    const props = defineProps<CoverLayoutProps>();
 
     // Computed style for the background.
     const style = computed(() => {

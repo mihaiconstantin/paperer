@@ -1,46 +1,23 @@
 <script setup lang="ts">
     // Imports.
-    import { computed, useSlots, type CSSProperties, type PropType } from "vue";
+    import { computed, type CSSProperties } from "vue";
     import BaseLayout from "./base.vue";
-    import { type AreaClasses } from "../types/layout.js";
+
+    // Import `paperer` composables.
+    import { useForwardedSlots } from "../composables/useForwardedSlots";
+
+    // Import `paperer` types.
+    import type { AreaClasses } from "../types/appearance";
+    import type { IframeLayoutProps } from "../types/props";
 
     // Forward undeclared props explicitly.
     defineOptions({ inheritAttrs: false });
 
-    // Get active slots.
-    const slots = useSlots();
-
     // Define props.
-    const props = defineProps({
-        // `URL` to embed in the iframe.
-        iframeUrl: {
-            type: String,
-            required: true
-        },
-
-        // Iframe zoom factor.
-        iframeScale: {
-            type: [Number, String],
-            default: 1
-        },
-
-        // Target card area for the iframe (`"c1"` or `"c2"`).
-        iframeCard: {
-            type: String as PropType<"c1" | "c2">,
-            default: "c2"
-        },
-
-        // Accessible title attribute for the `<iframe>` element.
-        iframeTitle: {
-            type: String,
-            default: "Embedded Web Page"
-        },
-
-        // Intercepted from `base.vue` to prepend `card-flush` on the iframe card.
-        areaClasses: {
-            type: Object as PropType<AreaClasses>,
-            default: undefined
-        }
+    const props = withDefaults(defineProps<IframeLayoutProps>(), {
+        iframeScale: 1,
+        iframeCard: "c2",
+        iframeTitle: "Embedded Web Page"
     });
 
     // Normalize target card area (`"c1"` or `"c2"`).
@@ -54,11 +31,10 @@
     );
 
     // Forward only provided slots, excluding `default` and the iframe card slot.
-    const forwardedSlots = computed(() =>
-        Object.keys(slots).filter(
-            (name) => name !== iframeSlotName.value && name !== "default"
-        )
-    );
+    const forwardedSlots = useForwardedSlots(() => [
+        iframeSlotName.value,
+        "default"
+    ]);
 
     // Guard against nonsensical scale values.
     const normalizedScale = computed(() => {

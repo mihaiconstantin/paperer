@@ -3,36 +3,21 @@
     import { computed } from "vue";
     import { useSlideContext, resolveAssetUrl } from "@slidev/client";
 
+    // Import `paperer` types.
+    import type { SlideFooterProps } from "../types/props";
+
+    // Get the slide context.
+    const { $slidev } = useSlideContext();
+
     // Define props.
-    const props = defineProps({
-        // Email.
-        email: {
-            type: String,
-            default: undefined
-        },
-
-        // Logo.
-        logo: {
-            type: String,
-            default: undefined
-        },
-
-        // Logo alt text.
-        logoAlt: {
-            type: String,
-            default: undefined
-        }
-    });
+    const props = defineProps<SlideFooterProps>();
 
     // Get the current date.
-    const currentDate = new Date().toLocaleDateString("en-US", {
+    const date = new Date().toLocaleDateString("en-US", {
         year: "numeric",
         month: "short",
         day: "numeric"
     });
-
-    // Get the slide context.
-    const { $slidev } = useSlideContext();
 
     // Resolve the footer logo.
     const resolvedLogo = computed(() => {
@@ -42,7 +27,7 @@
         // If the logo is not defined in the config.
         if (typeof logo !== "string" || !logo.trim()) {
             // Throw an error.
-            throw new Error('Missing required themeConfig: "footer-logo".');
+            throw new Error('Missing required `themeConfig`: "footer-logo".');
         }
 
         // Otherwise, return the resolved asset `URL`.
@@ -77,7 +62,7 @@
 
         <!-- Date. -->
         <div class="date">
-            {{ currentDate }}
+            {{ date }}
         </div>
 
         <!-- Contact. -->

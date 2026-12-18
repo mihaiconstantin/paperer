@@ -4,26 +4,11 @@
     import { computed } from "vue";
     import Pulse from "../components/art/Pulse.vue";
 
-    // Props.
-    const props = defineProps({
-        // Background image prop.
-        background: {
-            type: String,
-            default: undefined
-        },
+    // Import `paperer` types.
+    import type { IntroLayoutProps } from "../types/props";
 
-        // Logo image prop.
-        logo: {
-            type: String,
-            default: undefined
-        },
-
-        // Logo alt text prop.
-        logoAlt: {
-            type: String,
-            default: undefined
-        }
-    });
+    // Define props.
+    const props = defineProps<IntroLayoutProps>();
 
     // Computed style for the background.
     const style = computed(() => {

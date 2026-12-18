@@ -3,41 +3,20 @@
     import { computed, ref, unref } from "vue";
     import { useSlideContext } from "@slidev/client";
 
-    // Define props.
-    const props = defineProps({
-        // Initial zoom factor.
-        initialScale: {
-            type: Number,
-            default: 1
-        },
-
-        // Initial horizontal offset in unscaled slide pixels.
-        initialX: {
-            type: Number,
-            default: 0
-        },
-
-        // Initial vertical offset in unscaled slide pixels.
-        initialY: {
-            type: Number,
-            default: 0
-        },
-
-        // Minimum allowed zoom factor.
-        minScale: {
-            type: Number,
-            default: 0.05
-        },
-
-        // Maximum allowed zoom factor.
-        maxScale: {
-            type: Number,
-            default: 6
-        }
-    });
+    // Import `paperer` types.
+    import type { SlideCanvasProps } from "../types/props";
 
     // Get the current `Slidev` render context.
     const { $renderContext } = useSlideContext();
+
+    // Define props.
+    const props = withDefaults(defineProps<SlideCanvasProps>(), {
+        initialScale: 1,
+        initialX: 0,
+        initialY: 0,
+        minScale: 0.05,
+        maxScale: 6
+    });
 
     // Enable interaction only in active slide views (i.e., not `overview` or `previewNext`).
     const isInteractive = computed(() => {
@@ -224,8 +203,8 @@
 
 <template>
     <div
-        ref="viewportRef"
         class="slide-canvas"
+        ref="viewportRef"
         :class="{ 'is-interactive': isInteractive, 'is-dragging': dragging }"
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
@@ -246,11 +225,11 @@
     /* Default interaction cursors (i.e., layered to allow overriding). */
     @layer components {
         .slide-canvas.is-interactive {
-            cursor: grab;
+            cursor: var(--paperer-canvas-cursor, crosshair);
         }
 
         .slide-canvas.is-interactive.is-dragging {
-            cursor: grabbing;
+            cursor: var(--paperer-canvas-cursor-dragging, move);
         }
     }
 

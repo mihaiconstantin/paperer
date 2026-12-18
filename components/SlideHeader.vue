@@ -1,20 +1,17 @@
 <script setup lang="ts">
     // Imports.
-    import { computed, type PropType } from "vue";
+    import { computed } from "vue";
+
+    // Import `paperer` art.
     import Stripes from "./art/Stripes.vue";
 
+    // Import `paperer` types.
+    import type { SlideHeaderProps } from "../types/props";
+
     // Define props.
-    const props = defineProps({
-        // Slide title.
-        slideTitle: {
-            type: String,
-            default: "Slide Title"
-        },
-        // Slide subtitle.
-        slideSubtitle: {
-            type: [String, null] as unknown as PropType<string | null>,
-            default: "Slide Subtitle"
-        }
+    const props = withDefaults(defineProps<SlideHeaderProps>(), {
+        slideTitle: "Slide Title",
+        slideSubtitle: "Slide Subtitle"
     });
 
     // Determine if a subtitle needs to be shown.
