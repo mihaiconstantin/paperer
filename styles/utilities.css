@@ -181,9 +181,9 @@
         text-decoration: none;
     }
 
-    /* Popover card for questions. */
-    .popover-question {
-        text-align: center;
+    /* Question popovers and callouts. */
+    .popover-question,
+    .callout-question {
         background-color: var(--color-darkgreen);
         color: var(--color-white);
 
@@ -192,11 +192,41 @@
         }
     }
 
-    /* Popover card for remarks. */
-    .popover-remark {
-        text-align: center;
+    /* Remark popovers and callouts. */
+    .popover-remark,
+    .callout-remark {
         background-color: var(--color-header);
         color: var(--color-white);
+    }
+
+    /* Warning popovers and callouts. */
+    .popover-warning,
+    .callout-warning {
+        background-color: var(--color-darkorange);
+        color: var(--color-white);
+
+        .dark & {
+            background-color: var(--color-darkorange-700);
+        }
+    }
+
+    /* Danger popovers and callouts. */
+    .popover-danger,
+    .callout-danger {
+        background-color: var(--color-darkred);
+        color: var(--color-white);
+
+        .dark & {
+            background-color: var(--color-darkred-700);
+        }
+    }
+
+    /* Center popover text. */
+    .popover-question,
+    .popover-remark,
+    .popover-warning,
+    .popover-danger {
+        text-align: center;
     }
 
     /* Marking text. */
