@@ -32,35 +32,48 @@ export default {
         // Colors.
         colors: {
             // `LaTeX` colors (i.e., the fixed name is adaptive to the dark mode).
-            darkdarkblue: ramp('darkdarkblue'),
-            darkblue: ramp('darkblue'),
-            darkgreen: ramp('darkgreen'),
-            darkred: ramp('darkred'),
-            darkorange: ramp('darkorange'),
-            darkyellow: ramp('darkyellow'),
-            lightblue: ramp('lightblue'),
-            rose: ramp('rose'),
-            gray: ramp('gray'),
+            darkdarkblue: ramp("darkdarkblue"),
+            darkblue: ramp("darkblue"),
+            darkgreen: ramp("darkgreen"),
+            darkred: ramp("darkred"),
+            darkorange: ramp("darkorange"),
+            darkyellow: ramp("darkyellow"),
+            lightblue: ramp("lightblue"),
+            rose: ramp("rose"),
+            gray: ramp("gray"),
 
             // Fixed colors.
-            white: color('white'),
-            black: color('black'),
-            lightyellow: color('lightyellow'),
+            white: color("white"),
+            black: color("black"),
+            lightyellow: color("lightyellow"),
 
             // Adaptive colors for slide roles.
-            canvas: color('canvas'),
-            surface: color('surface'),
-            ink: color('ink'),
-            muted: color('muted'),
-            line: color('line'),
-            highlight: color('highlight'),
-            header: color('header')
-        },
+            canvas: color("canvas"),
+            surface: color("surface"),
+            ink: color("ink"),
+            muted: color("muted"),
+            line: color("line"),
+            highlight: color("highlight"),
+            header: color("header")
+        }
     },
 
     // Define rules for custom utilities.
     rules: [
         // Define a rule for shadow levels.
-        [/^shadow-([1-5])$/, ([, level]) => ({ 'box-shadow': `var(--shadow-${level})` })],
-    ],
+        [
+            /^shadow-([1-5])$/,
+            ([, level]) => ({
+                "box-shadow": `var(--shadow-${level})`
+            })
+        ],
+
+        // Define a rule for filter shadow levels.
+        [
+            /^filter-shadow-(none|[1-5])$/,
+            ([, level]) => ({
+                "filter": level === "none" ? "none" : `var(--shadow-${level}-filter)`
+            })
+        ]
+    ]
 }

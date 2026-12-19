@@ -99,4 +99,14 @@
     /* Component interaction cursors. */
     --paperer-canvas-cursor: url("../assets/cursors/laser-pointer.svg") 16 16, crosshair;
     --paperer-canvas-cursor-dragging: move;
+
+    /* Callout appearance. */
+    --paperer-callout-padding: initial;
+    --paperer-callout-border-radius: initial;
+    --paperer-callout-font-size: initial;
+    --paperer-callout-font-weight: initial;
+    --paperer-callout-tail-size: 0.85rem;
+    --paperer-callout-tail-overlap: 0px;
+    --paperer-callout-float-distance: 0.5rem;
+    --paperer-callout-float-duration: 2s;
 }

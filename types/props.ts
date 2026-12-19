@@ -2,7 +2,7 @@
 import type { AreaClasses, ClassValue } from "./appearance";
 import type { GridAreaRow, ColumnsInput, CardAlign, GridArea } from "./grid";
 import type { RevealConfig } from "./reveal";
-import type { Corner } from "./position";
+import type { Corner, Direction } from "./position";
 
 
 // The props for customizing area appearance.
@@ -66,6 +66,16 @@ export interface SlidePopoverProps {
 
     // Optional classes applied to `.popover-card` for clean overrides.
     cardClass?: ClassValue;
+}
+
+
+// Define the props for the `SlideCallout` component.
+export interface SlideCalloutProps {
+    // Direction of the callout pointer tail.
+    tail?: Direction | "none";
+
+    // Whether to gently float along the tail axis to draw attention.
+    float?: boolean;
 }
 
 
