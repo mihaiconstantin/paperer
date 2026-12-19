@@ -61,6 +61,19 @@ export default {
     // Define rules for custom utilities.
     rules: [
         // Define a rule for shadow levels.
-        [/^shadow-([1-5])$/, ([, level]) => ({ 'box-shadow': `var(--shadow-${level})` })],
-    ],
+        [
+            /^shadow-([1-5])$/,
+            ([, level]) => ({
+                "box-shadow": `var(--shadow-${level})`
+            })
+        ],
+
+        // Define a rule for filter shadow levels.
+        [
+            /^filter-shadow-(none|[1-5])$/,
+            ([, level]) => ({
+                "filter": level === "none" ? "none" : `var(--shadow-${level}-filter)`
+            })
+        ]
+    ]
 }
