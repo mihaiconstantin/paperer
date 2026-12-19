@@ -189,6 +189,11 @@ body :where(.slidev-layout) a:where(:has(> code)) {
         border-radius: var(--slidev-code-radius);
     }
 
+    /* Style code block scrollbars. */
+    .slidev-layout :is(.slidev-code-wrapper, .slidev-code-wrapper > pre) {
+        scrollbar-width: var(--paperer-code-scrollbar-width);
+    }
+
     /* Default appearance of Markdown alerts. */
     .slidev-layout .markdown-alert {
         @apply shadow-1;
