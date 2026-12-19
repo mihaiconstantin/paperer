@@ -173,6 +173,11 @@
     .markdown-alert-tip {
         --color-tip: var(--color-darkgreen);
     }
+
+    /* Contain overflowing lines in `shiki` `magic-move` blocks. */
+    .shiki-magic-move-container {
+        overflow: auto;
+    }
 }
 
 /* Configurable color for links containing inline code. */
@@ -187,6 +192,11 @@ body :where(.slidev-layout) a:where(:has(> code)) {
     .slidev-layout .slidev-code-wrapper {
         @apply shadow-1;
         border-radius: var(--slidev-code-radius);
+    }
+
+    /* Style code block scrollbars. */
+    .slidev-layout :is(.slidev-code-wrapper, .slidev-code-wrapper > pre) {
+        scrollbar-width: var(--paperer-code-scrollbar-width);
     }
 
     /* Default appearance of Markdown alerts. */

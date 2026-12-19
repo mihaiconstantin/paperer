@@ -93,6 +93,9 @@
     --paperer-table-line-height: initial;
     --paperer-table-cell-padding: 0.4em 0.75em;
 
+    /* Code block scrollbars. */
+    --paperer-code-scrollbar-width: thin;
+
     /* Component interaction cursors. */
     --paperer-canvas-cursor: url("../assets/cursors/laser-pointer.svg") 16 16, crosshair;
     --paperer-canvas-cursor-dragging: move;

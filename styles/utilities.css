@@ -106,6 +106,24 @@
         box-shadow: none;
     }
 
+    /* Hide scrollbars on code blocks. */
+    &.card-code-scrollbar-none,
+    .card-code-scrollbar-none {
+        --paperer-code-scrollbar-width: none;
+    }
+
+    /* Show thin scrollbars on code blocks. */
+    &.card-code-scrollbar-thin,
+    .card-code-scrollbar-thin {
+        --paperer-code-scrollbar-width: thin;
+    }
+
+    /* Restore platform-default scrollbars on code blocks. */
+    &.card-code-scrollbar-auto,
+    .card-code-scrollbar-auto {
+        --paperer-code-scrollbar-width: auto;
+    }
+
     /* Indent top-level lists to second-level depth inside a card. */
     .card-list-indent :is(ul, ol):not(li :is(ul, ol)) {
         padding-inline-start: 2.5em;
