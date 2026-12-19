@@ -1,17 +1,59 @@
-/* Shadows */
+/* Sauron at the end of the Third Age. */
 :root {
-    --shadow-1: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.24);
-    --shadow-2: 0 3px 6px rgb(0 0 0 / 0.16), 0 3px 6px rgb(0 0 0 / 0.23);
-    --shadow-3: 0 10px 20px rgb(0 0 0 / 0.19), 0 6px 6px rgb(0 0 0 / 0.23);
-    --shadow-4: 0 14px 28px rgb(0 0 0 / 0.25), 0 10px 10px rgb(0 0 0 / 0.22);
-    --shadow-5: 0 19px 38px rgb(0 0 0 / 0.30), 0 15px 12px rgb(0 0 0 / 0.22);
+    /* Level 1 shadow layers. */
+    --shadow-1-layer-1: 0 1px 3px rgb(0 0 0 / 0.12);
+    --shadow-1-layer-2: 0 1px 2px rgb(0 0 0 / 0.24);
+
+    /* Level 2 shadow layers. */
+    --shadow-2-layer-1: 0 3px 6px rgb(0 0 0 / 0.16);
+    --shadow-2-layer-2: 0 3px 6px rgb(0 0 0 / 0.23);
+
+    /* Level 3 shadow layers. */
+    --shadow-3-layer-1: 0 10px 20px rgb(0 0 0 / 0.19);
+    --shadow-3-layer-2: 0 6px 6px rgb(0 0 0 / 0.23);
+
+    /* Level 4 shadow layers. */
+    --shadow-4-layer-1: 0 14px 28px rgb(0 0 0 / 0.25);
+    --shadow-4-layer-2: 0 10px 10px rgb(0 0 0 / 0.22);
+
+    /* Level 5 shadow layers. */
+    --shadow-5-layer-1: 0 19px 38px rgb(0 0 0 / 0.30);
+    --shadow-5-layer-2: 0 15px 12px rgb(0 0 0 / 0.22);
+
+    /* Shadows. */
+    --shadow-1: var(--shadow-1-layer-1), var(--shadow-1-layer-2);
+    --shadow-2: var(--shadow-2-layer-1), var(--shadow-2-layer-2);
+    --shadow-3: var(--shadow-3-layer-1), var(--shadow-3-layer-2);
+    --shadow-4: var(--shadow-4-layer-1), var(--shadow-4-layer-2);
+    --shadow-5: var(--shadow-5-layer-1), var(--shadow-5-layer-2);
+
+    /* Filter shadows. */
+    --shadow-1-filter: drop-shadow(var(--shadow-1-layer-1)) drop-shadow(var(--shadow-1-layer-2));
+    --shadow-2-filter: drop-shadow(var(--shadow-2-layer-1)) drop-shadow(var(--shadow-2-layer-2));
+    --shadow-3-filter: drop-shadow(var(--shadow-3-layer-1)) drop-shadow(var(--shadow-3-layer-2));
+    --shadow-4-filter: drop-shadow(var(--shadow-4-layer-1)) drop-shadow(var(--shadow-4-layer-2));
+    --shadow-5-filter: drop-shadow(var(--shadow-5-layer-1)) drop-shadow(var(--shadow-5-layer-2));
 }
 
-/* Dark mode shadows. */
+/* Dark mode shadow layers. */
 html.dark {
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.24), 0 1px 3px rgb(0 0 0 / 0.12);
-    --shadow-2: 0 2px 4px rgb(0 0 0 / 0.26), 0 3px 7px rgb(0 0 0 / 0.14);
-    --shadow-3: 0 3px 6px rgb(0 0 0 / 0.28), 0 6px 12px rgb(0 0 0 / 0.16);
-    --shadow-4: 0 4px 8px rgb(0 0 0 / 0.30), 0 8px 18px rgb(0 0 0 / 0.18);
-    --shadow-5: 0 6px 12px rgb(0 0 0 / 0.32), 0 12px 24px rgb(0 0 0 / 0.20);
+    /* Level 1 dark mode shadow layers. */
+    --shadow-1-layer-1: 0 1px 2px rgb(0 0 0 / 0.24);
+    --shadow-1-layer-2: 0 1px 3px rgb(0 0 0 / 0.12);
+
+    /* Level 2 dark mode shadow layers. */
+    --shadow-2-layer-1: 0 2px 4px rgb(0 0 0 / 0.26);
+    --shadow-2-layer-2: 0 3px 7px rgb(0 0 0 / 0.14);
+
+    /* Level 3 dark mode shadow layers. */
+    --shadow-3-layer-1: 0 3px 6px rgb(0 0 0 / 0.28);
+    --shadow-3-layer-2: 0 6px 12px rgb(0 0 0 / 0.16);
+
+    /* Level 4 dark mode shadow layers. */
+    --shadow-4-layer-1: 0 4px 8px rgb(0 0 0 / 0.30);
+    --shadow-4-layer-2: 0 8px 18px rgb(0 0 0 / 0.18);
+
+    /* Level 5 dark mode shadow layers. */
+    --shadow-5-layer-1: 0 6px 12px rgb(0 0 0 / 0.32);
+    --shadow-5-layer-2: 0 12px 24px rgb(0 0 0 / 0.20);
 }
