@@ -192,7 +192,7 @@ default values.
 | `--paperer-content-gap`        | `0.75rem` | Spacing between content blocks               |
 | `--paperer-list-gap-1`         | `0.45em`  | Spacing between top-level list items         |
 | `--paperer-table-font-size`    | `0.85em`  | Table font size                              |
-| `--paperer-table-line-height`  | `1.2`     | Table line height                            |
+| `--paperer-table-line-height`  | `initial` | Table line height                            |
 | `--paperer-alert-content-gap`  | `0.3em`   | Spacing between content blocks inside alerts |
 
 For the complete set of configuration properties and their defaults, see
