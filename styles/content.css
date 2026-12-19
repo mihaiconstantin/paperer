@@ -173,6 +173,11 @@
     .markdown-alert-tip {
         --color-tip: var(--color-darkgreen);
     }
+
+    /* Contain overflowing lines in `shiki` `magic-move` blocks. */
+    .shiki-magic-move-container {
+        overflow: auto;
+    }
 }
 
 /* Configurable color for links containing inline code. */
