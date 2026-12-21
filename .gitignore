@@ -1,15 +1,30 @@
-node_modules
-node_modules.nosync
+# Miscellaneous.
 .DS_Store
-dist
 *.local
 .vite-inspect
 .remote-assets
-.idea/
 components.d.ts
-AGENTS.md
-temp-*
-.vscode/
+
+# Node modules.
+node_modules/
+node_modules.nosync/
+
 pnpm-*
+
+# Temporary files.
+temp-*
+
+# Editor paths.
+.idea/
+.vscode/
+
+# Public assets for testing.
 public/
+
+# Build artifacts.
+dist/
 overview-*
+
+# Agent files.
+.scratch/
+AGENTS.md
