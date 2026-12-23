@@ -1,0 +1,11 @@
+# Repository packages.
+packages:
+    - "packages/*"
+    - "playground"
+
+# Runtime dependencies.
+runtime: false
+
+# Builds allowed for specific packages.
+allowBuilds:
+    playwright-chromium: true
