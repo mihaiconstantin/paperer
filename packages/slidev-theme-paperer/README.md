@@ -62,12 +62,13 @@ areas:
 area-classes:
     c1: card-list-mute-prior card-list-collapse-prior
 reveal:
+    c1: 1
     h2: 5
     c2: 5
 ---
 
 ::heading-1::
-Add your first heading here...
+Press <kbd>Space</kbd> or <kbd>→</kbd> to continue...
 
 ::card-1::
 
