@@ -5,7 +5,7 @@ teaching and research presentations. It provides structured layouts emphasizing
 the content, progressive content reveals, interactive components, embedded web
 resources, source annotations, and adaptive colors for light and dark modes.
 
-> **Work in progress.** This theme under active development, but ready for
+> **Work in progress.** This theme is under active development, but ready for
 > presentations. Configuration options and styling defaults may change. A more
 > complete documentation will be provided in the future.
 
@@ -150,9 +150,9 @@ slide in your browser.
 ## Customization
 
 Paperer provides a public
-[`CSS`](https://developer.mozilla.org/en-US/docs/Web/CSS) API. Create a
-`styles/index.css` file in your presentation directory and override the desired
-`CSS` custom properties. For example:
+[`CSS`](https://developer.mozilla.org/en-US/docs/Web/CSS) API. To use it, create
+a `styles/index.css` file in your presentation directory and override the
+desired `CSS` custom properties. For example:
 
 ```css
 /* Contents of `styles/index.css` */
@@ -197,10 +197,14 @@ default values.
 | `--paperer-alert-content-gap`  | `0.3em`   | Spacing between content blocks inside alerts |
 
 For the complete set of configuration properties and their defaults, please see
-[`styles/api.css`](styles/api.css). Moreover, the
-[`styles/utilities.css`](styles/utilities.css) file contains additional utility
-classes for styling individual elements and layout areas.
+[`styles/api.css`](https://github.com/mihaiconstantin/paperer/blob/main/packages/slidev-theme-paperer/styles/api.css).
+Moreover, the
+[`styles/utilities.css`](https://github.com/mihaiconstantin/paperer/blob/main/packages/slidev-theme-paperer/styles/utilities.css)
+file contains additional utility classes for styling individual elements and
+layout areas.
 
 ## License
 
-The code in this repository is licensed under the [MIT](LICENSE) license.
+The code in this package is licensed under the
+[MIT](https://github.com/mihaiconstantin/paperer/blob/main/packages/slidev-theme-paperer/LICENSE)
+license.
