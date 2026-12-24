@@ -1,0 +1,61 @@
+{
+    "name": "slidev-theme-paperer",
+    "version": "0.1.0",
+    "description": "`paperer` theme for `Slidev` academic slides",
+    "author": "Mihai Constantin <mihai@mihaiconstantin.com>",
+    "homepage": "https://github.com/mihaiconstantin/paperer",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/mihaiconstantin/paperer.git",
+        "directory": "packages/slidev-theme-paperer"
+    },
+    "bugs": "https://github.com/mihaiconstantin/paperer/issues",
+    "license": "MIT",
+    "type": "module",
+    "files": [
+        "assets",
+        "components",
+        "composables",
+        "layouts",
+        "services",
+        "setup",
+        "styles",
+        "types",
+        "utils",
+        "uno.config.ts"
+    ],
+    "keywords": [
+        "slidev",
+        "slidev-theme",
+        "paperer",
+        "template",
+        "academic",
+        "presentation",
+        "slides"
+    ],
+    "engines": {
+        "node": ">=22.22.0",
+        "slidev": ">=53.5.2"
+    },
+    "dependencies": {
+        "@fontsource-variable/fira-code": "^5.3.1",
+        "@fontsource-variable/roboto": "^5.3.1",
+        "@iconify-json/lucide": "^1.2.169",
+        "@slidev/types": "^53.5.2"
+    },
+    "devDependencies": {
+        "@slidev/client": "^53.5.2",
+        "vite": "^8.4.5",
+        "vue": "^3.5.48"
+    },
+    "slidev": {
+        "colorSchema": "both",
+        "defaults": {
+            "fonts": {
+                "sans": "Roboto Variable",
+                "mono": "Fira Code Variable",
+                "provider": "none"
+            }
+        }
+    }
+}

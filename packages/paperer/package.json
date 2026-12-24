@@ -1,0 +1,32 @@
+{
+    "name": "paperer",
+    "version": "0.1.0",
+    "description": "Command-line interface for scaffolding academic projects",
+    "author": "Mihai Constantin <mihai@mihaiconstantin.com>",
+    "homepage": "https://github.com/mihaiconstantin/paperer",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/mihaiconstantin/paperer.git",
+        "directory": "packages/paperer"
+    },
+    "bugs": "https://github.com/mihaiconstantin/paperer/issues",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=22.22.0"
+    },
+    "bin": {
+        "paperer": "index.mjs"
+    },
+    "files": [
+        "index.mjs",
+        "schemas",
+        "templates"
+    ],
+    "keywords": [
+        "slidev",
+        "paperer",
+        "presentation",
+        "create"
+    ]
+}

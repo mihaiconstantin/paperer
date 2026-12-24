@@ -1,0 +1,17 @@
+{
+    "name": "paperer-playground",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "slidev theme.md",
+        "build": "slidev build theme.md",
+        "export": "slidev export theme.md",
+        "screenshot": "slidev export theme.md --format png"
+    },
+    "devDependencies": {
+        "@slidev/cli": "^53.5.2",
+        "playwright-chromium": "^1.66.1",
+        "slidev-theme-paperer": "workspace:*",
+        "vue": "^3.5.48"
+    }
+}

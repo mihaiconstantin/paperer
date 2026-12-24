@@ -8,8 +8,7 @@ components.d.ts
 # Node modules.
 node_modules/
 node_modules.nosync/
-
-pnpm-*
+.pnpm-store/
 
 # Temporary files.
 temp-*
@@ -18,13 +17,14 @@ temp-*
 .idea/
 .vscode/
 
-# Public assets for testing.
-public/
-
 # Build artifacts.
 dist/
+playground/theme-export*
 overview-*
 
 # Agent files.
 .scratch/
 AGENTS.md
+
+# Local archive.
+/archive/

@@ -1,0 +1,50 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/mihaiconstantin/paperer/main/packages/paperer/schemas/template.schema.json",
+    "title": "Project Template Manifest",
+    "description": "Scaffolding metadata for a bundled `paperer` template. Store this file as `template.json` inside the template directory. `paperer` excludes it when copying files.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schemaVersion",
+        "description"
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "JSON Schema path or URI for editor validation and autocomplete."
+        },
+        "schemaVersion": {
+            "type": "integer",
+            "const": 1,
+            "description": "Template manifest schema version."
+        },
+        "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "One-line summary displayed by `paperer list` and interactive prompts."
+        },
+        "rename": {
+            "type": "object",
+            "description": "Map of source relative paths to destination relative paths applied during scaffolding.",
+            "propertyNames": {
+                "type": "string",
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "nextSteps": {
+            "type": "array",
+            "description": "Ordered commands or instructions printed after scaffolding completes. Supports the `{{folder}}` placeholder.",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        }
+    }
+}

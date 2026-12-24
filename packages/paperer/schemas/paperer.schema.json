@@ -1,0 +1,118 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/mihaiconstantin/paperer/main/packages/paperer/schemas/paperer.schema.json",
+    "title": "Project Manifest",
+    "description": "Project-level command dispatch and prerequisite configuration for a `paperer` project.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schemaVersion",
+        "commands"
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "format": "uri",
+            "description": "JSON Schema URI for editor validation and autocomplete."
+        },
+        "schemaVersion": {
+            "type": "integer",
+            "const": 1,
+            "description": "Project manifest schema version."
+        },
+        "template": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+            "description": "Identifier of the template that scaffolded this project (i.e., <kind>/<technology>-<identifier>)."
+        },
+        "requires": {
+            "type": "array",
+            "description": "External binaries that must exist on `PATH` before project commands run.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "bin"
+                ],
+                "properties": {
+                    "bin": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._-]+$",
+                        "description": "Executable name to check on `PATH`."
+                    },
+                    "hint": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Installation instruction displayed when the binary is missing."
+                    }
+                }
+            }
+        },
+        "bootstrap": {
+            "type": "object",
+            "description": "Optional one-time setup command run automatically when a marker path is missing.",
+            "additionalProperties": false,
+            "required": [
+                "whenMissing",
+                "before",
+                "command"
+            ],
+            "properties": {
+                "whenMissing": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Relative file or directory path whose absence triggers the bootstrap command."
+                },
+                "before": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "description": "Command keys in `commands` that trigger this bootstrap check before running.",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]*$"
+                    }
+                },
+                "command": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Shell command executed to bootstrap the project."
+                }
+            }
+        },
+        "commands": {
+            "type": "object",
+            "description": "Map of command names to shell commands. Canonical top-level verbs are `dev`, `build`, `export`, and `update`. Custom kebab-case keys are reserved for `paperer run <task>`.",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+                "dev": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Start an interactive authoring or live-preview loop."
+                },
+                "build": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Produce the primary project output artifact."
+                },
+                "export": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Export the project to a secondary portable format."
+                },
+                "update": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Update local project dependencies."
+                }
+            },
+            "patternProperties": {
+                "^[a-z][a-z0-9-]*$": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        }
+    }
+}
