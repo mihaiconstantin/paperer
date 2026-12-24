@@ -5,7 +5,7 @@ teaching and research presentations. It provides structured layouts emphasizing
 the content, progressive content reveals, interactive components, embedded web
 resources, source annotations, and adaptive colors for light and dark modes.
 
-> **Work in progress.** This is under active development, but ready for
+> **Work in progress.** This theme under active development, but ready for
 > presentations. Configuration options and styling defaults may change. A more
 > complete documentation will be provided in the future.
 
@@ -49,7 +49,7 @@ Save your logo as `public/logo.svg` and add the example slide below in your
 ---
 theme: paperer
 title: Example `paperer` Slide
-titleTemplate": "%s"
+title-template: "%s"
 comark: true
 selectable: true
 layout: minimal
