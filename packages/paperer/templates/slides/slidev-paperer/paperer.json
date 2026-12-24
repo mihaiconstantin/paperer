@@ -1,0 +1,26 @@
+{
+    "$schema": "https://raw.githubusercontent.com/mihaiconstantin/paperer/main/packages/paperer/schemas/paperer.schema.json",
+    "schemaVersion": 1,
+    "template": "slides/slidev-paperer",
+    "requires": [
+        {
+            "bin": "pnpm",
+            "hint": "Install standalone pnpm from https://pnpm.io/installation."
+        }
+    ],
+    "bootstrap": {
+        "whenMissing": "node_modules",
+        "before": [
+            "dev",
+            "build",
+            "export"
+        ],
+        "command": "pnpm install"
+    },
+    "commands": {
+        "dev": "pnpm run dev",
+        "build": "pnpm run build",
+        "export": "pnpm run export",
+        "update": "pnpm update"
+    }
+}

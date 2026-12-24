@@ -1,0 +1,12 @@
+{
+    "$schema": "../../../schemas/template.schema.json",
+    "schemaVersion": 1,
+    "description": "Teaching and research presentation using slidev and the paperer theme",
+    "rename": {
+        "_gitignore": ".gitignore"
+    },
+    "nextSteps": [
+        "cd {{folder}}",
+        "paperer dev"
+    ]
+}
