@@ -47,7 +47,6 @@ To get started with `paperer`, you need the following:
 > See the [`pnpm` documentation](https://pnpm.io/cli/runtime) for more
 > information.
 
-
 ### Installation
 
 Using the `pnpm` package manager, install the `paperer`
@@ -63,13 +62,13 @@ To update the `paperer` tool, run:
 
 ```bash
 # Update the tool.
-pnpm update -g paperer
+paperer self-update
 ```
 
 ## Usage
 
-To create, for example, a new `slidev` presentation in the `talk-imps` folder,
-run the command below and follow the interactive prompts:
+Run `paperer new` with a folder name and follow the prompts to create a project.
+For example, you can create a `slidev` presentation in `talk-imps` as follows:
 
 ```bash
 # Create a new project in `talk-imps`.
@@ -91,15 +90,11 @@ required dependencies. Next, edit `presentation/slides.md`, replace
 `presentation/public/logo.svg` with your own logo and see the changes live in
 your browser.
 
-When you are ready to deploy your presentation, build it using `paperer build`
-and deploy the contents of the `dist` folder on your choice of hosting platform
-(e.g., [GitHub Pages](https://docs.github.com/en/pages),
-[Netlify](https://www.netlify.com/), [Vercel](https://vercel.com/), etc.).
-
 > [!TIP]
 >
-> Run `paperer list` to view all available templates, and see the [CLI
-> project](packages/paperer/README.md) for more information.
+> Run `paperer list` to view all available templates. See the
+> [`paperer` CLI documentation](packages/paperer/README.md) for all commands,
+> flags, and deployment instructions.
 
 ## Project Overview
 
