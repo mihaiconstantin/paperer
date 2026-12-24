@@ -8,8 +8,8 @@
 </div>
 
 
-`paperer` is a command-line toolkit for scaffolding academic projects. It
-provides reusable `LaTeX` templates for manuscripts and more, and a carefully
+`paperer` is a command-line interface (CLI) for scaffolding academic projects.
+It provides reusable `LaTeX` templates for manuscripts and more, and a carefully
 crafted [`slidev`](https://sli.dev/) theme for minimalist academic
 presentations.
 
@@ -26,10 +26,27 @@ presentations.
 
 ### Requirements
 
-To get started, install the [standalone
-`pnpm`](https://pnpm.io/installation#using-a-standalone-script) package manager
-for your platform (i.e., version `12.30.1` or later) and
-[`git`](https://git-scm.com/) for version control.
+To get started with `paperer`, you need the following:
+
+- [standalone `pnpm`](https://pnpm.io/installation#using-a-standalone-script)
+  version `12.30.1` or later
+- [`Node.js`](https://nodejs.org/) runtime version `22.22.0` or later
+- recent version of [`git`](https://git-scm.com/) for version control
+
+> [!TIP]
+>
+> If you don't already have a `Node.js` runtime installed, you can use `pnpm` to
+> download and manage it. You can install the long-term support (LTS) runtime
+> globally using the following command:
+>
+> ```bash
+> # Install the LTS `Node.js` runtime.
+> pnpm runtime set node lts -g
+> ```
+>
+> See the [`pnpm` documentation](https://pnpm.io/cli/runtime) for more
+> information.
+
 
 ### Installation
 
@@ -51,8 +68,8 @@ pnpm update -g paperer
 
 ## Usage
 
-To create a new `slidev` presentation in the `talk-imps` folder, run the
-command below and follow the interactive prompts:
+To create, for example, a new `slidev` presentation in the `talk-imps` folder,
+run the command below and follow the interactive prompts:
 
 ```bash
 # Create a new project in `talk-imps`.
@@ -70,9 +87,9 @@ paperer dev
 ```
 
 The first invocation of the `paperer dev` command automatically installs the
-presentation's dependencies and pinned `Node.js` runtime. Next, edit
-`presentation/slides.md`, replace `presentation/public/logo.svg` with your own
-logo and see the changes live in your browser.
+required dependencies. Next, edit `presentation/slides.md`, replace
+`presentation/public/logo.svg` with your own logo and see the changes live in
+your browser.
 
 When you are ready to deploy your presentation, build it using `paperer build`
 and deploy the contents of the `dist` folder on your choice of hosting platform
@@ -82,7 +99,7 @@ and deploy the contents of the `dist` folder on your choice of hosting platform
 > [!TIP]
 >
 > Run `paperer list` to view all available templates, and see the [CLI
-> guide](packages/paperer/README.md) for flags and non-interactive usage.
+> project](packages/paperer/README.md) for more information.
 
 ## Project Overview
 
