@@ -2,10 +2,17 @@
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset="./assets/paperer-dark.svg">
         <source media="(prefers-color-scheme: light)" srcset="./assets/paperer-light.svg">
-        <img alt="paperer" src="./assets/paperer-light.svg" width="220">
+        <img alt="paperer" src="./assets/paperer-light.svg" width="145">
     </picture>
-    <h1><code>paperer</code></h1>
+    <h1>paperer</h1>
 </div>
+
+<!-- badges: start -->
+<p align="center">
+    <a href="https://www.repostatus.org/#active"><img src="https://www.repostatus.org/badges/latest/active.svg" alt="Repository status"/></a>
+    <a href="https://github.com/mihaiconstantin/paperer/releases"><img src="https://img.shields.io/github/v/release/mihaiconstantin/paperer?display_name=tag&sort=semver" alt="GitHub version"/></a>
+</p>
+<!-- badges: end -->
 
 
 `paperer` is a command-line interface (CLI) for scaffolding academic projects.
