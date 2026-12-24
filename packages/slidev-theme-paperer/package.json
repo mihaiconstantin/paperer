@@ -12,6 +12,18 @@
     "bugs": "https://github.com/mihaiconstantin/paperer/issues",
     "license": "MIT",
     "type": "module",
+    "files": [
+        "assets",
+        "components",
+        "composables",
+        "layouts",
+        "services",
+        "setup",
+        "styles",
+        "types",
+        "utils",
+        "uno.config.ts"
+    ],
     "keywords": [
         "slidev",
         "slidev-theme",
